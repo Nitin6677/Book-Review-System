@@ -1,0 +1,138 @@
+{% extends 'book/base.html' %}
+
+{% block title %}
+Book Details
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.detail-card{
+    max-width:700px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    overflow:hidden;
+}
+
+.card-header{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:#fff;
+    text-align:center;
+    padding:25px;
+}
+
+.card-header h2{
+    margin:0;
+    font-weight:700;
+}
+
+.card-body{
+    padding:30px;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #e9ecef;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-title{
+    font-weight:700;
+    color:#495057;
+}
+
+.info-value{
+    color:#212529;
+    font-size:17px;
+}
+
+.button-group{
+    margin-top:30px;
+    text-align:center;
+}
+
+.button-group .btn{
+    margin:5px;
+    border-radius:10px;
+    padding:10px 22px;
+    font-weight:600;
+}
+
+</style>
+
+<div class="container">
+
+    <div class="detail-card">
+
+        <div class="card-header">
+            <h2>📚 Book Details</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="info-row">
+                <span class="info-title">Title</span>
+                <span class="info-value">{{ book.title }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-title">Author</span>
+                <span class="info-value">{{ book.author }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-title">Genre</span>
+                <span class="info-value">{{ book.genre }}</span>
+            </div>
+
+            {% if book.average_rating %}
+            <div class="info-row">
+                <span class="info-title">Average Rating</span>
+                <span class="info-value">⭐ {{ book.average_rating }}/5</span>
+            </div>
+            {% endif %}
+
+            {% if book.created_at %}
+            <div class="info-row">
+                <span class="info-title">Created On</span>
+                <span class="info-value">
+                   {{ book.created_at|date:"d M Y" }}
+                </span>
+            </div>
+            {% endif %}
+
+            <div class="button-group">
+
+                <a href="{% url 'book_update' book.pk %}"
+                   class="btn btn-warning">
+                    ✏ Update
+                </a>
+
+                <a href="{% url 'book_delete' book.pk %}"
+                   class="btn btn-danger">
+                    🗑 Delete
+                </a>
+
+                <a href="{% url 'book_list' %}"
+                   class="btn btn-primary">
+                    ⬅ Back to List
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
